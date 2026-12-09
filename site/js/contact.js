@@ -27,8 +27,19 @@
       var first = null;
       Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (el) { if (!check(el) && !first) first = el; });
       if (first) { first.focus(); return; }
-      form.hidden = title.hidden = true; sent.hidden = false; sent.focus();   // front end only: nothing is sent anywhere yet
-      form.reset();
+      var action = form.action;
+      var data = new FormData(form);
+      fetch(action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(function () {
+        form.hidden = title.hidden = true; sent.hidden = false; sent.focus();
+        form.reset();
+      }).catch(function (err) {
+        console.error('Form submission failed:', err);
+        alert('Sorry, your message could not be sent. Please try again or email us directly at info@fortunecommodities.com.');
+      });
     });
     document.getElementById('sent-again').addEventListener('click', function () {
       sent.hidden = true; form.hidden = title.hidden = false; form.querySelector('input').focus();

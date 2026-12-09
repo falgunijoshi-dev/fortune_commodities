@@ -134,6 +134,69 @@
       </div>
     </section>
 
+    <!-- 3. Live Chart: real-time markets for Gold, Silver, S&P 500 and Nifty -->
+    <section class="live-charts" id="live-charts" aria-labelledby="live-charts-title">
+      <div class="live-charts-inner">
+        <div class="live-charts-controls">
+          <div class="live-charts-copy reveal">
+            <p class="eyebrow reveal">Live Markets</p>
+            <h2 class="live-charts-title reveal" id="live-charts-title" style="--d:.08s">Live <span class="hl">Charts</span></h2>
+            <p class="live-charts-lead reveal" style="--d:.16s">Track Gold, Silver, S&amp;P 500 and Nifty in real time.</p>
+          </div>
+          <div class="live-charts-actions reveal" style="--d:.24s">
+            <button class="btn btn-primary chart-toggle" type="button">Show Live Charts</button>
+            <div class="chart-options">
+              <label class="chart-option"><input type="radio" name="timeframe" value="D" checked> Daily</label>
+              <label class="chart-option"><input type="radio" name="timeframe" value="W"> Weekly</label>
+              <label class="chart-option"><input type="radio" name="timeframe" value="M"> Monthly</label>
+            </div>
+          </div>
+        </div>
+        <div class="charts-grid" id="charts-grid" hidden>
+          <p class="chart-disclaimer">Data may be delayed up to 15 minutes. Source: TradingView.</p>
+          <div class="chart-tabs">
+            <button class="chart-tab active" data-filter="all">All Markets</button>
+            <button class="chart-tab" data-filter="fx">FX</button>
+            <button class="chart-tab" data-filter="commodities">Commodities</button>
+            <button class="chart-tab" data-filter="gold">Gold</button>
+            <button class="chart-tab" data-filter="arbitrage">Arbitrage</button>
+          </div>
+          <div class="chart-card" data-category="all">
+            <h3 class="chart-symbol">Gold</h3>
+            <div class="tradingview-widget-container" id="tv-gold"></div>
+          </div>
+          <div class="chart-card" data-category="commodities">
+            <h3 class="chart-symbol">Silver</h3>
+            <div class="tradingview-widget-container" id="tv-silver"></div>
+          </div>
+          <div class="chart-card" data-category="all">
+            <h3 class="chart-symbol">S&amp;P 500</h3>
+            <div class="tradingview-widget-container" id="tv-sp500"></div>
+          </div>
+          <div class="chart-card" data-category="fx">
+            <h3 class="chart-symbol">Nifty</h3>
+            <div class="tradingview-widget-container" id="tv-nifty"></div>
+          </div>
+          <div class="chart-card" data-category="arbitrage">
+            <h3 class="chart-symbol">Arbitrage Trading</h3>
+            <div class="tradingview-widget-container" id="tv-arb"></div>
+          </div>
+          <div class="chart-card" data-category="fx">
+            <h3 class="chart-symbol">Foreign Exchange</h3>
+            <div class="tradingview-widget-container" id="tv-fx"></div>
+          </div>
+          <div class="chart-card" data-category="commodities">
+            <h3 class="chart-symbol">Commodity Trading</h3>
+            <div class="tradingview-widget-container" id="tv-com"></div>
+          </div>
+          <div class="chart-card" data-category="gold">
+            <h3 class="chart-symbol">Gold Trading</h3>
+            <div class="tradingview-widget-container" id="tv-gold-trading"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4. Contact: converging lines behind, a two-mode enquiry panel on the right -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <canvas class="contact-lines" id="contact-lines" aria-hidden="true"></canvas>
@@ -154,16 +217,12 @@
               <dt>Licensed by</dt>
               <dd>Dubai Multi Commodities Centre (DMCC)</dd>
             </div>
-            <div>
-              <dt>Part of</dt>
-              <dd>Marwadi Chandarana Group</dd>
-            </div>
           </dl>
         </div>
 
         <div class="panel reveal" style="--d:.12s">
           <h3 class="form-title" id="form-title">Send us a Message</h3>
-          <form class="enquiry" id="form-contact" aria-labelledby="form-title" novalidate>
+          <form class="enquiry" id="form-contact" aria-labelledby="form-title" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
             <div class="field">
               <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
               <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your Name" required>
@@ -256,6 +315,8 @@
     </div>
   </footer>
 
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+  <script src="js/live-charts.js?v=1"></script>
   <script src="js/land-mask.js"></script>
   <script src="js/globe.js?v=7"></script>
   <script src="js/contact.js?v=15"></script>
